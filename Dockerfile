@@ -8,7 +8,7 @@ ENV USERID=$USERID
 ARG USERNAME=nonroot
 ENV USERNAME=$USERNAME
 # renovate: datasource=pypi depName=ansible
-ARG ANSIBLE_VERSION=14.6.0
+ARG ANSIBLE_VERSION=14.7.0
 
 
 # création utilisateur de run
