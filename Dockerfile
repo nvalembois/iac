@@ -7,22 +7,29 @@ ARG USERID=10000
 ENV USERID=$USERID
 ARG USERNAME=nonroot
 ENV USERNAME=$USERNAME
-
-
-COPY --from=tofu /usr/local/bin/tofu /usr/local/bin/tofu
-
 # renovate: datasource=pypi depName=ansible
 ARG ANSIBLE_VERSION=14.6.0
 
+
+# création utilisateur de run
+RUN set -e && \
+    install -d -o $USERID -g root -m 0750 $HOME && \
+    adduser -u $USERID --no-create-home --disabled-password --home $HOME --comment 'non root user' $USERNAME
+
+
+# installation outils supplémentaires
 RUN set -e && \
     DEBIAN_FRONTEND=noninteractive apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install --yes \
-          curl git jq yq && \
-    DEBIAN_FRONTEND=noninteractive apt-get clean --yes && \
-    pip3 install --root-user-action ignore --no-build --no-cache \
-          ansible==$ANSIBLE_VERSION requests python-openstackclient && \
-    install -d -o $USERID -g root -m 0750 $HOME && \
-    adduser -u $USERID --no-create-home --disabled-password --home $HOME --comment 'non root user' $USERNAME
+          curl git jq yq rsync && \
+    DEBIAN_FRONTEND=noninteractive apt-get clean --yes
+
+# installation tofu
+COPY --from=tofu /usr/local/bin/tofu /usr/local/bin/tofu
+
+# installation ansible
+RUN pip3 install --root-user-action ignore --no-build --no-cache \
+          ansible==$ANSIBLE_VERSION requests python-openstackclient
 
 USER $USERID
 VOLUME $HOME
