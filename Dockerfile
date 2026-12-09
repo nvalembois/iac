@@ -1,6 +1,6 @@
 FROM ghcr.io/opentofu/opentofu:1.13.11-minimal@sha256:fce931922d07c5073dd1a3c533179d24958e699ef1a4cf33d190e61f779c68cf AS tofu
 
-FROM docker.io/library/python:3.15.2-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM docker.io/library/python:3.15.3-slim@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e
 
 ENV HOME=/work
 ARG USERID=10000
