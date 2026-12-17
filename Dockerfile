@@ -1,4 +1,4 @@
-FROM ghcr.io/opentofu/opentofu:1.13.11-minimal@sha256:fce931922d07c5073dd1a3c533179d24958e699ef1a4cf33d190e61f779c68cf AS tofu
+FROM ghcr.io/opentofu/opentofu:1.13.12-minimal@sha256:7f465733709967a3b2cfb424edffcaf65ce6f9500428e389d4c074501973680e AS tofu
 
 FROM docker.io/library/python:3.15.3-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
